@@ -1,124 +1,122 @@
-![Theys Gone](./docs/theys_gone.avif)
+<div align="center">
 
-# Theys Gone — Windows Enhanced Co-Op Edition
+![Theys Gone — Days Gone PC Two-Player Co-Op Mod](./docs/theys_gone.avif)
 
+# 🏍️ Theys Gone — Days Gone (PC) Co-Op ASI Mod (Windows Enhanced Edition)
+
+[![Latest Release](https://img.shields.io/github/v/release/Mohamed-Moslem-Allouch/theys-gone?style=for-the-badge&color=brightgreen)](https://github.com/Mohamed-Moslem-Allouch/theys-gone/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Mohamed-Moslem-Allouch/theys-gone/total?style=for-the-badge&color=blue)](https://github.com/Mohamed-Moslem-Allouch/theys-gone/releases)
 [![CI](https://github.com/Mohamed-Moslem-Allouch/theys-gone/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamed-Moslem-Allouch/theys-gone/actions/workflows/ci.yml)
-[![Upstream](https://img.shields.io/badge/Upstream-DrSkunk%2Ftheys--gone-blue)](https://github.com/DrSkunk/theys-gone)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows_10%2F11-green)](https://github.com/Mohamed-Moslem-Allouch/theys-gone)
+[![Upstream](https://img.shields.io/badge/Upstream-DrSkunk%2Ftheys--gone-0366d6?style=for-the-badge&logo=github)](https://github.com/DrSkunk/theys-gone)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=for-the-badge&logo=windows)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-**Theys Gone (Windows Enhanced Edition)** is a customized, high-performance fork of the experimental two-player co-op modification for **Days Gone (PC)**, developed and maintained by **Mohamed Moslem Allouch** ([@Mohamed-Moslem-Allouch](https://github.com/Mohamed-Moslem-Allouch)).
+**High-performance Windows-optimized fork of the unofficial two-player co-op ASI mod for *Days Gone* (PC) over Steam P2P (Spacewar) or LAN — featuring 144Hz+ decoupled interpolation, zero-stutter Win32 memory caching, dynamic lighting & bike collision sync, and native Slate UI.**
 
-This fork builds directly on the foundational engine architecture created by **[DrSkunk](https://github.com/DrSkunk/theys-gone)**, with targeted engineering focused on **real-world Windows hardware validation, high-refresh-rate (144Hz+) decoupled interpolation, low-latency residential P2P networking, and enhanced Slate menu controls**.
+<p>
+  <a href="https://github.com/Mohamed-Moslem-Allouch/theys-gone/releases/latest"><strong>⬇ Download v0.5.2 (Windows Enhanced)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#-what-makes-this-edition-special">Key Enhancements</a>
+  &nbsp;·&nbsp;
+  <a href="#-master-co-op-roadmap">Roadmap</a>
+  &nbsp;·&nbsp;
+  <a href="#-quick-start-installation">Installation</a>
+  &nbsp;·&nbsp;
+  <a href="#-controls-reference">Controls</a>
+  &nbsp;·&nbsp;
+  <a href="#-building-from-source-windows">Build</a>
+</p>
+
+</div>
 
 > [!NOTE]
-> **Upstream Collaboration:** This project works in ongoing synchronization with [DrSkunk/theys-gone](https://github.com/DrSkunk/theys-gone). Foundational engine fixes developed in this fork (such as the 256-slot `VirtualQuery` memory cache, `GNames` miss backoff, and the passenger ride prompt actor lifecycle fix) have been submitted upstream (see [PR #10](https://github.com/DrSkunk/theys-gone/pull/10) and [PR #15](https://github.com/DrSkunk/theys-gone/pull/15)).
+> **Upstream Collaboration:** Built on the foundational UE4.11 co-op architecture created by **[DrSkunk](https://github.com/DrSkunk/theys-gone)** and maintained in active sync. Core engine fixes pioneered in this fork (256-slot `VirtualQuery` cache, `GNames` miss backoff, and persistent passenger interaction actors) have been contributed upstream via [PR #10](https://github.com/DrSkunk/theys-gone/pull/10) and [PR #15](https://github.com/DrSkunk/theys-gone/pull/15).
+
+> 💡 Building your own *Days Gone* ASI mod? Pair this with our byte-exact UE 4.11 reflection headers: [**Days-Gone-SDK**](https://github.com/Mohamed-Moslem-Allouch/Days-Gone-SDK).
 
 ---
 
-## What Makes This Edition Special?
+## ⚡ What Makes This Edition Special?
 
-While upstream focuses primarily on Linux/Proton headless testing environments, this fork is **engineered and stress-tested in live, 2-player co-op sessions on native Windows hardware**:
+Engineered and stress-tested in **live, real-hardware 2-player Windows co-op sessions** on Steam build `19221447`:
 
-### 1. Zero-Stutter Windows Engine Performance
-- **Kernel-Level Memory Caching:** Implements a direct-mapped 256-slot cache (`ReadableRegionCache`) for Win32 `VirtualQuery` calls, eliminating thousands of Ring-0 kernel context switches per second that freeze the game on Windows.
-- **Global Name Table (GNames) Optimization:** Caches unresolved names with exponential retry backoff, completely eliminating the 19.6-second game freeze during world loading and UI initialization.
-- **144Hz+ Decoupled Visual Interpolation:** Decouples character and motorcycle visual transforms from the fixed 60Hz network tick. Smoothly renders partner animations at your monitor's native refresh rate (144+ FPS).
-- **TAA Anti-Ghosting:** Integrates native UE4 Temporal Anti-Aliasing velocity vector reprojection (`bTeleport: false`), eliminating motion blur smearing and foot shadow trails behind running characters.
+### 1. Zero-Stutter Native Windows Engine Performance
+- **Kernel-Level `VirtualQuery` Caching:** Direct-mapped 256-slot `ReadableRegionCache` eliminates thousands of Ring-0 Win32 context switches per second that cause micro-freezes on Windows.
+- **Global Name Table (`GNames`) Optimization:** Caches unresolved names with exponential retry backoff, removing the 19.6-second freeze during world loading and UI init.
+- **144Hz+ Decoupled Visual Interpolation:** Decouples character and motorcycle transforms from the 60 Hz network tick for silky-smooth rendering on high-refresh monitors.
+- **TAA Anti-Ghosting:** Uses native UE4 Temporal Anti-Aliasing velocity vector reprojection (`bTeleport: false`) to eliminate shadow trails and motion smearing.
 
-### 2. High-Efficiency P2P Networking & Latency Elimination
-- **Kinematic Bone Whitelisting:** Selectively streams ~140 essential kinematic joints while pruning ~350 micro-facial deformation bones. Drops pose bandwidth from 136 pkt/s to ~30 pkt/s, completely eliminating Steam P2P socket buffer overflows (`result 25 k_EResultLimitExceeded`) and partner movement rubberbanding.
-- **Procedural IK Bone Alignment:** Streams pure rotational quaternions for child bones while preserving root translation. Weapon aiming sights and motorcycle handlebar grips align naturally without collapsing or twisting character meshes.
-- **Steam P2P Relay (Spacewar AppID 480):** Zero-configuration peer-to-peer relay networking without requiring manual port forwarding or external VPNs.
-- **Multi-Channel Steam Invite Pipeline:** Integrated Steam In-Game Overlay invite dialog (`ActivateGameOverlayInviteDialog`), desktop Steam friends list trigger, and direct join link clipboard copying.
+### 2. High-Efficiency Steam P2P & Bandwidth Optimization
+- **Kinematic Bone Whitelisting:** Streams ~140 essential kinematic joints while pruning ~350 micro-facial bones — slashing pose traffic from `136 pkt/s` to `~30 pkt/s`, eliminating Steam P2P socket overflows (`result 25 k_EResultLimitExceeded`) and rubberbanding.
+- **Procedural IK Bone Alignment:** Streams pure rotational quaternions for child bones while preserving root translation so weapon sights and motorcycle handlebars align cleanly.
+- **Zero-Config Steam P2P Relay (Spacewar AppID 480):** Play over the internet with zero port forwarding or VPNs, complete with Steam In-Game Overlay invite dialog, desktop Friends list trigger, and clipboard join link.
+- **60 Hz State Throttling & Phase 2 Sync:** Caps enemy replicas cleanly to avoid socket bloat, plus live **dynamic flashlight/headlight synchronization** and **motorcycle collision physics**.
 
-### 3. Native Slate UI & Cheats Submenu
-- **Input Debounce & Anti-Loop:** Removed concurrent `GetAsyncKeyState` mouse polling in `PauseUpdate` and added a 350ms input debounce latch, eliminating repetitive audio clicking loops and accidental lobby disconnects.
-- **Dedicated Cheats Submenu:** Accessible directly from the in-game gameplay pause menu under `CO-OP → CHEATS`:
-  - **God Mode** (Invulnerability toggle)
-  - **Infinite Stamina** (Sprinting & roll toggle)
-  - **Repair & Refuel Bike** (Instant full tank & 100% condition)
-- **Menu Layout Protection:** Strictly clamps rendered menu items to 10 rows to prevent UE4 `OptionsCategoryWidget` bounds overflows and hidden text.
+### 3. Native Slate UI, Input Stability & Cheats Submenu
+- **350 ms Input Debounce & Anti-Loop:** Eliminates accidental double-clicks, audio spam loops, and unwanted lobby disconnects in `PauseUpdate`.
+- **In-Game Cheats Submenu (`CO-OP → CHEATS`):** Toggle **God Mode**, **Infinite Stamina**, and instant **Repair & Refuel Bike** straight from the pause menu.
+- **Slate Layout Protection:** Strictly clamps menu entries to 10 rows to prevent UE4 `OptionsCategoryWidget` bounds overflows.
 
-### 4. Passenger Stability & Crash Prevention
-- **Persistent Interaction Actors:** Replaced rapid Blueprint actor spawn/destroy loops with persistent actor show/hide toggles (`SetActorHiddenInGame`), eliminating fatal `0xC0000005` access violations when boarding motorcycles.
-- **Full Atomic World Save Transfer:** Automatically bundles `autosave*.sav` + `checkpoint.sav` + `profile.sav` into an atomic payload, ensuring guests spawn directly into the host's active campaign without being kicked to a "New Game".
+### 4. Crash Prevention & Seamless Save Sync
+- **Persistent Passenger Interaction Actors:** Toggles actor visibility (`SetActorHiddenInGame`) instead of rapid Blueprint spawn/destroy cycles, fixing `0xC0000005` access violations when boarding a partner's bike.
+- **Atomic World Save Transfer:** Bundles `autosave*.sav`, `checkpoint.sav`, and `profile.sav` so guests drop straight into the host's live campaign.
 
 ---
 
-## Master Co-Op Roadmap
+## 🗺️ Master Co-Op Roadmap
 
 | Phase | Focus Area | Status | Key Deliverables |
-|:---:|---|:---:|---|
-| **Phase 1** | **Movement & Physics** | **COMPLETED** | 144Hz interpolation, clothing sync, bone streaming, bike/passenger sync, save transfer, Spacewar P2P. |
-| **Phase 2** | **RPCs, Audio & Anim** | **IN PROGRESS** | Flashlight & headlight sync, vehicle collisions/impacts, gunshot audio, muzzle FX, weapon reload anims. |
-| **Phase 3** | **World Triggers & Doors** | *Planned* | Synchronized gates, quest doors, bunkhouse beds, NERO checkpoint generators. |
-| **Phase 4** | **Time & Weather** | *Planned* | Host-authoritative 24h world clock, synchronized rain, snow accumulation, fog, and mud physics. |
-| **Phase 5** | **AI & Horde Sync** | *Planned* | Synchronized Freaker swarms and Horde density, unified aggro triggers, marauder camp combat AI. |
+| :---: | :--- | :---: | :--- |
+| **Phase 1** | **Movement & Physics** | ✅ **COMPLETED** | 144Hz interpolation, clothing sync, whitelisted bone streaming, bike/passenger sync, atomic save transfer, Spacewar P2P. |
+| **Phase 2** | **RPCs, Lighting & Vehicles** | 🚧 **IN PROGRESS** | Dynamic flashlight/headlight sync & motorcycle collisions *(landed)*; gunshot audio, muzzle FX, weapon reload anims. |
+| **Phase 3** | **World Triggers & Doors** | 📋 *Planned* | Synchronized gates, quest doors, bunkhouse beds, NERO checkpoint generators. |
+| **Phase 4** | **Time & Weather** | 📋 *Planned* | Host-authoritative 24h clock, synchronized rain, snow accumulation, fog, and mud physics. |
+| **Phase 5** | **AI & Horde Sync** | 📋 *Planned* | Synchronized Freaker swarms, Horde density, unified aggro triggers, marauder camps. |
 
 ---
 
-## Quick Start (Installation)
+## 🚀 Quick Start (Installation)
 
 ### Prerequisites
-- **Game Version:** Days Gone on PC (Steam build `19221447`).
-- **Loader:** [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) x64 installed as `version.dll` in `BendGame/Binaries/Win64/`.
+- **Game Version:** *Days Gone* on PC (Steam build `19221447`).
+- **ASI Loader:** [Ultimate ASI Loader x64](https://github.com/ThirteenAG/Ultimate-ASI-Loader) placed as `version.dll` in `BendGame/Binaries/Win64/`.
 
-### Installation Steps
-1. **Back up your save files** from `%LOCALAPPDATA%\BendGame\Saved\`.
-2. Copy `TheysGone.asi` and `TheysGone.ini` into `BendGame/Binaries/Win64/` (next to `DaysGone.exe`).
-3. *(Optional Branding)* Copy `pakchunk99-TheysGone_Brand_P.pak` into `BendGame/Content/Paks/` to enable custom title and main menu logos.
-4. Launch the game on both PCs.
-
----
-
-## How to Play
-
-### Hosting an Online Game (Steam P2P)
-1. In the title menu or in-game pause menu, select **CO-OP**.
-2. Click **HOST ONLINE GAME**.
-3. Click **INVITE FRIENDS** to open the native Steam overlay invite dialog and invite your friend directly.
-4. Click **START GAME** to begin playing.
-
-### Joining a Host
-1. Accept the Steam invitation sent by your friend, or open **CO-OP → JOIN A FRIEND** in the title menu.
-2. The host's world save will automatically transfer and load seamlessly.
+### Install Steps
+1. **Back up your saves** from `%LOCALAPPDATA%\BendGame\Saved\`.
+2. Download [**`TheysGone_Coop.zip`**](https://github.com/Mohamed-Moslem-Allouch/theys-gone/releases/latest) and copy `TheysGone.asi` and `TheysGone.ini` into `BendGame/Binaries/Win64/` (next to `DaysGone.exe`).
+3. *(Optional Branding)* Copy `pakchunk99-TheysGone_Brand_P.pak` into `BendGame/Content/Paks/` for custom co-op menu logos.
+4. Launch *Days Gone* on both PCs → **CO-OP → HOST ONLINE GAME → INVITE FRIENDS → START GAME**.
 
 ---
 
-## Controls Reference
+## 🎮 Controls Reference
 
 | Action | Keyboard / Mouse | Gamepad (XInput) |
-|---|---|---|
-| **Open CO-OP Menu** | Title / Pause Menu or `F8` | Pause Menu / View+Y |
+| :--- | :--- | :--- |
+| **Open CO-OP Menu** | Title / Pause Menu or `F8` | Pause Menu / `View + Y` |
 | **Board / Ride Partner's Bike** | Hold Interact (`E`) or `F9` | Hold `Square` / `X` |
-| **Teleport to Partner** | `F7` (`TeleportKey`) | View / Back Button |
+| **Teleport to Partner** | `F7` (`TeleportKey`) | `View` / `Back` |
 | **Emergency Recall Bike** | In CO-OP Menu | In CO-OP Menu |
-| **Toggle Cheats** | Pause Menu $\rightarrow$ CO-OP $\rightarrow$ CHEATS | Pause Menu $\rightarrow$ CO-OP $\rightarrow$ CHEATS |
+| **Toggle Co-Op Cheats** | Pause Menu → `CO-OP` → `CHEATS` | Pause Menu → `CO-OP` → `CHEATS` |
 
 ---
 
-## Building from Source (Windows)
+## 🛠️ Building from Source (Windows)
 
-Unlike upstream which utilizes Linux/Proton Makefile scripts, this fork includes a standalone Windows build script that compiles directly with MinGW GCC:
+This fork ships a standalone Windows MinGW GCC build script (`build_win.py`):
 
 ```cmd
 python build_win.py
 ```
 
-The script compiles all C++20 modules, links with Windows system libraries, and outputs the optimized `TheysGone.asi` binary into the `package/` folder.
+Compiles all C++20 modules, links Windows system libraries, and outputs `package/TheysGone.asi`.
 
 ---
 
-## Credits & Acknowledgments
+## 🤝 Credits & License
 
-- **[DrSkunk](https://github.com/DrSkunk/theys-gone)**: Original creator and maintainer of the upstream *Theys Gone* project. Thank you for the foundational reverse-engineering research, reflection invocation architecture, and ongoing open-source collaboration.
-- **Mohamed Moslem Allouch** ([@Mohamed-Moslem-Allouch](https://github.com/Mohamed-Moslem-Allouch)): Windows real-hardware profiling, 144Hz decoupling, bone bandwidth optimization, Slate input debounce, and cheats subsystem.
-- **Aziz** (`alloucheaziz25`): Dedicated co-op partner and live stress-test operator.
-- **Bend Studio & Sony Interactive Entertainment**: Creators of *Days Gone*.
+- **[DrSkunk](https://github.com/DrSkunk/theys-gone)** — Original creator and upstream maintainer of *Theys Gone*.
+- **[Mohamed Moslem Allouch](https://github.com/Mohamed-Moslem-Allouch)** — Windows Enhanced Edition maintainer (144Hz decoupling, Win32 memory caching, bone bandwidth pruning, Phase 2 lighting/collisions, Slate UI & cheats).
+- **Aziz (`alloucheaziz25`)** — Co-op partner and real-hardware stress tester.
 
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE). Days Gone is © Sony Interactive Entertainment and Bend Studio. This is an unofficial, non-commercial fan modification.
+Licensed under the [MIT License](LICENSE). *Days Gone* is © Sony Interactive Entertainment and Bend Studio. Unofficial non-commercial fan mod.
